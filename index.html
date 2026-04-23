@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVerse Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#020617;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+position:fixed;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+background:rgba(2,6,23,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.video-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+filter:blur(6px) brightness(0.7);
+transform:scale(1.1);
+}
+
+/* DARK OVERLAY */
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+/* TEXT */
+.hero h1{
+font-size:60px;
+line-height:1.2;
+}
+
+.highlight{
+background:linear-gradient(90deg,#3b82f6,#60a5fa);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* TYPING */
+.typing{
+margin-top:15px;
+color:#9ca3af;
+}
+
+/* BUTTONS */
+.buttons{
+margin-top:30px;
+display:flex;
+gap:15px;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+}
+
+.primary{
+background:linear-gradient(90deg,#3b82f6,#6366f1);
+color:white;
+}
+
+.secondary{
+background:transparent;
+border:1px solid #334155;
+color:white;
+}
+
+/* STATS */
+.stats{
+margin-top:50px;
+display:flex;
+gap:50px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.stats div{
+color:#60a5fa;
+}
+
+/* CARDS */
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:100px 8%;
+}
+
+.card{
+padding:40px;
+border-radius:20px;
+background:#0f172a;
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:40px;
+color:#6b7280;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<h2>EducationalHub</h2>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<!-- VIDEO BACKGROUND -->
+<video class="video-bg" autoplay muted loop playsinline>
+    <source src="castle.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<h1>
+Learn from the <br>
+<span class="highlight">Best Educators</span>
+</h1>
+
+<div class="typing" id="typing"></div>
+
+<div class="buttons">
+<button class="btn primary" onclick="redirectAd()">Explore</button>
+<button class="btn secondary" onclick="openTelegram()">Telegram</button>
+</div>
+
+<div class="stats">
+<div>9+ Educators</div>
+<div>100+ Students</div>
+<div>100% Free</div>
+</div>
+
+</section>
+
+<!-- COURSES -->
+<div class="card-container">
+<div class="card" onclick="redirectAd()">Class 9</div>
+<div class="card" onclick="redirectAd()">Class 10</div>
+<div class="card" onclick="redirectAd()">Class 11</div>
+<div class="card" onclick="redirectAd()">Class 12</div>
+</div>
+
+<footer>© 2026 EducationalHub</footer>
+
+<script>
+
+/* TYPING EFFECT */
+const texts=["Live Classes","Top Educators","Premium Notes","Weekly Tests"];
+let i=0,j=0,current="",isDeleting=false;
+
+function type(){
+current=texts[i];
+document.getElementById("typing").textContent=current.substring(0,j);
+
+if(!isDeleting && j<current.length){
+j++;
+}else if(isDeleting && j>0){
+j--;
+}
+
+if(j==current.length) isDeleting=true;
+if(j==0){isDeleting=false;i=(i+1)%texts.length;}
+
+setTimeout(type,isDeleting?50:100);
+}
+type();
+
+/* LINKS */
+function redirectAd(){
+window.location.href="https://your-ad-link.com";
+}
+
+function openTelegram(){
+window.open("https://t.me","_blank");
+}
+
+</script>
+
+</body>
+</html>
